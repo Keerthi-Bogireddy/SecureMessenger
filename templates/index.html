@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 shadow-sm mb-4">
+    <h2 class="card-title">Welcome, {{ session.username }}!</h2>
+    <p class="text-muted">Status: Logged in. Your RSA key pair is active.</p>
+    <a href="{{ url_for('logout') }}" class="btn btn-sm btn-danger float-end">Logout</a>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 col-md-12 mb-4">
+        <div class="card p-4 shadow-lg h-100 border-primary">
+            <h4 class="card-title text-primary">Send Secure Message (Confidentiality & Non-Repudiation)</h4>
+            <form action="{{ url_for('send_message') }}" method="POST">
+                <div class="mb-3">
+                    <label for="recipient_username" class="form-label">Recipient Username</label>
+                    <input type="text" class="form-control" id="recipient_username" name="recipient_username" placeholder="Enter recipient username" required>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Message Content</label>
+                    <textarea class="form-control" id="message" name="message" rows="4" placeholder="Type your secret message..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Encrypt & Sign (Hybrid Cryptosystem)</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-6 col-md-12 mb-4">
+        <div class="card p-4 shadow-lg h-100 border-success">
+            <h4 class="card-title text-success">Pending Secure Messages ({{ pending_messages|length }})</h4>
+            
+            {% if pending_messages %}
+                <ul class="list-group list-group-flush">
+                {% for message in pending_messages %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div class="flex-grow-1 me-3">
+                            <span class="badge bg-primary me-2">{{ message.sender }}</span>
+                            <span class="text-muted small">Sent {{ message.timestamp.strftime('%H:%M %b %d') }}</span>
+                            
+                            <div class="text-info mt-2 small">
+                                Ciphertext: 
+                                <code class="text-break">{{ message.encrypted_message.decode('utf-8')[:30] }}...</code>
+                                <span class="badge bg-secondary ms-2">Signed</span>
+                            </div>
+                        </div>
+                        
+                        <form action="{{ url_for('decrypt_message', message_id=message.id) }}" method="POST">
+                            <button type="submit" class="btn btn-sm btn-success flex-shrink-0">Decrypt & Verify</button>
+                        </form>
+                    </li>
+                {% endfor %}
+                </ul>
+
+            {% else %}
+                <div class="alert alert-info mt-3">
+                    <p class="mb-0">No pending secure messages addressed to you. Everything is secure!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

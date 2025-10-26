@@ -1,0 +1,118 @@
+/* ==== Color Palette: Beige, Royal Blue, White (Fixed) ==== */
+:root {
+    --royal-blue: #004d99; /* Primary/Navbar */
+    --beige: #f5f5dc; /* Main Background */
+    --off-white: #ffffff; /* Card Background */
+    --accent-gold: #ffc425; /* Accent/Borders */
+    --shadow-light: rgba(0,0,0,0.15); /* Subtle Shadow */
+}
+
+/* ==== Body and Typography ==== */
+body {
+    background-color: var(--beige);
+    color: #333;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+/* ==== Navbar (Royal Blue) ==== */
+.navbar {
+    background-color: var(--royal-blue);
+    border-bottom: 4px solid var(--accent-gold);
+    padding: 0.8rem 1rem;
+}
+
+.navbar-brand, .nav-link {
+    color: var(--off-white) !important;
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    color: var(--accent-gold) !important;
+}
+
+/* ==== Cards (Modern Design) ==== */
+.card {
+    background-color: var(--off-white);
+    border-radius: 12px; /* Rounded Corners */
+    border: 1px solid #e0e0e0; /* Subtle border */
+    box-shadow: 0 8px 16px var(--shadow-light); /* Subtle Shadow */
+    padding: 1.5rem;
+    transition: transform 0.2s;
+}
+
+/* Visual Hierarchy: Color-coded Card Borders */
+.card.border-primary {
+    border-top: 5px solid var(--royal-blue); /* Send Column */
+}
+.card.border-success {
+    border-top: 5px solid #28a745; /* Receive Column */
+}
+
+.card-title {
+    font-weight: 700;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+/* ==== Buttons (Consistent Styles) ==== */
+.btn-primary {
+    background-color: var(--royal-blue);
+    border-color: var(--royal-blue);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0056cc;
+    border-color: #0056cc;
+}
+
+.btn-success { /* Decrypt Button */
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+/* ==== List Group (Messages) ==== */
+.list-group-item {
+    border-color: #eee;
+    padding: 1rem 0;
+    list-style: none; 
+    border-bottom: 1px dashed #eee; /* Clearer separation */
+}
+.list-group-item:last-child {
+    border-bottom: none;
+}
+
+
+/* ==== Security Alerts (Color-Coded Feedback) ==== */
+/* Success (Verified Decryption) */
+.alert-success { 
+    background-color: #d4edda; 
+    color: #155724; 
+    font-weight: 500; 
+    border: 1px solid #c3e6cb;
+}
+/* Danger (Failed Verification/Error) */
+.alert-danger { 
+    background-color: #f8d7da; 
+    color: #721c24; 
+    font-weight: 500; 
+    border: 1px solid #f5c6cb; 
+}
+/* Info (Ciphertext Preview/Instructions) */
+.alert-info { 
+    background-color: #e6f7ff; 
+    color: var(--royal-blue); 
+    border: 1px solid #b3e6ff; 
+    word-wrap: break-word; 
+}
+
+/* Custom Badges */
+.badge.bg-primary {
+    background-color: var(--royal-blue) !important;
+}
+.badge.bg-secondary {
+    background-color: #6c757d !important; /* For Signed badge */
+}

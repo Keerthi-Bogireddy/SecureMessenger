@@ -1,0 +1,6 @@
+Flask
+pycryptodome
+Flask-WTF
+Flask-SQLAlchemy
+bcrypt
+bleach
